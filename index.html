@@ -18,48 +18,235 @@
             overflow-x: hidden;
         }
 
-        /* Hero Section */
+        
+        /* HERO SECTION */
         .hero {
             height: 100vh;
+            min-height: 600px;
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-direction: column;
             text-align: center;
             padding: 2rem;
-            position: relative; 
+            position: relative;
             overflow: hidden;
+            isolation: isolate;
         }
 
+        /* Background photograph */
         .hero::before {
             content: '';
-            position: absolute; 
-            background: url('images/1.jpg') center/cover no-repeat; 
-            opacity: 0.3;
+            position: absolute;
             inset: 0;
-            z-index: 0;
+            background: url('images/1.jpg') center 45% / cover no-repeat;
+            opacity: 0.65;
+            z-index: -2;
+            transform: scale(1.03);
+            animation: backgroundZoom 18s ease-in-out infinite alternate;
         }
 
-        .hero h1, .hero p { 
-            position: relative; 
-            z-index: 1; 
+        /* Dark gradient for text visibility */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(8, 6, 12, 0.35),
+                rgba(8, 6, 12, 0.55) 45%,
+                rgba(8, 6, 12, 0.85)
+            );
+            z-index: -1;
         }
 
+        /* Main content */
+        .hero-content {
+            width: 100%;
+            max-width: 1100px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Small introductory text */
+        .hero-kicker {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #E4C58F;
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            font-family: Arial, sans-serif;
+            margin-bottom: 30px;
+            animation: fadeUp 1s ease forwards 0.2s;
+            opacity: 0;
+        }
+
+        .hero-kicker span {
+            width: 35px;
+            height: 1px;
+            background: #D6B477;
+        }
+
+        /* Names */
         .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            letter-spacing: -1px;
-            transform: translateY(40px);
+            font-family: Georgia, serif;
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            font-weight: normal;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            color: #FFF8EC;
+            text-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
+            animation: fadeUp 1.2s ease forwards 0.4s;
             opacity: 0;
-            animation: fadeUp 1s ease forwards 0.3s;
         }
 
-        .hero p {
-            margin-top: 1rem;
-            font-size: 1.2rem;
-            opacity: 0;
-            color: #aaa;
-            animation: fadeUp 1s ease forwards 0.8s;
+        .ampersand {
+            color: #E5BF7D;
+            font-style: italic;
+            padding: 0 8px;
         }
+
+        /* Decorative divider */
+        .hero-divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0 20px;
+            animation: fadeUp 1s ease forwards 0.7s;
+            opacity: 0;
+        }
+
+        .hero-divider span:not(.heart) {
+            width: 55px;
+            height: 1px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                #D8B477
+            );
+        }
+
+        .hero-divider span:last-child {
+            transform: rotate(180deg);
+        }
+
+        .heart {
+            color: #E8B96E;
+            font-size: 16px;
+        }
+
+        /* Subtitle */
+        .hero-subtitle {
+            color: #F1E5D4;
+            font-family: Georgia, serif;
+            font-size: clamp(1rem, 2vw, 1.35rem);
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+            max-width: 600px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+            animation: fadeUp 1s ease forwards 0.9s;
+            opacity: 0;
+        }
+
+        /* Scroll indicator */
+        .scroll-cue {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            width: max-content;
+            margin-inline: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: #E8D4B4;
+            font-family: Arial, sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            animation: fadeUp 1s ease forwards 1.3s;
+            opacity: 0;
+            white-space: nowrap;
+        }
+
+        .scroll-arrow {
+            font-size: 25px;
+            color: #E5BF7D;
+            animation: arrowBounce 1.8s infinite;
+        }
+
+        /* Animations */
+        @keyframes backgroundZoom {
+            from {
+                transform: scale(1.03);
+            }
+            to {
+                transform: scale(1.12);
+            }
+        }
+
+        @keyframes arrowBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(9px);
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .hero {
+                min-height: 550px;
+                padding: 1.5rem;
+            }
+
+            .hero-kicker {
+                font-size: 0.58rem;
+                letter-spacing: 3px;
+                gap: 8px;
+            }
+
+            .hero-kicker span {
+                width: 20px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.2rem, 9vw, 3.5rem);
+                letter-spacing: -1px;
+                max-width: 100%;
+            }
+
+            .hero-divider {
+                margin: 22px 0 15px;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                max-width: 330px;
+            }
+
+            .scroll-cue {
+                bottom: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero::before,
+            .hero-kicker,
+            .hero h1,
+            .hero-divider,
+            .hero-subtitle,
+            .scroll-cue,
+            .scroll-arrow {
+                animation: none;
+                opacity: 1;
+            }
+        }
+
 
         /* Collage Grid */
         .collage {
@@ -138,45 +325,269 @@
         @media (max-width: 500px) {
             .collage { columns: 1; }
         }
+
+        /* FINAL CLOSING SECTION */
+        .final-section {
+            position: relative;
+            min-height: 650px;
+            padding: 100px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(
+                ellipse at center,
+                #21190F 0%,
+                #120F0D 50%,
+                #090909 100%
+            );
+        }
+
+        /* Subtle golden glow */
+        .final-section::before {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(190, 145, 75, 0.08);
+            filter: blur(90px);
+            pointer-events: none;
+        }
+
+        .final-content {
+            position: relative;
+            z-index: 1;
+            max-width: 750px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Introductory text */
+        .final-kicker {
+            color: #D8B477 !important;
+            font-family: Arial, sans-serif;
+            font-size: 0.7rem !important;
+            letter-spacing: 5px;
+            margin-bottom: 30px !important;
+        }
+
+        /* Heart */
+        .final-heart {
+            color: #DDB66F;
+            font-size: 32px;
+            margin-bottom: 25px;
+            animation: heartBeat 2s ease-in-out infinite;
+        }
+
+        /* Main heading */
+        .final-section h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: normal;
+            line-height: 1.3;
+            color: #F7EBDD;
+            margin-bottom: 25px;
+        }
+
+        .final-section h2 span {
+            color: #DDBB80;
+            font-style: italic;
+        }
+
+        /* Decorative line */
+        .final-divider {
+            width: 65px;
+            height: 1px;
+            background: #C49B59;
+            margin: 10px 0 30px;
+        }
+
+        /* Personal message */
+        .final-section h3 {
+            color: #E7C994;
+            font-family: Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: normal;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .final-message {
+            color: #BDB1A1 !important;
+            font-family: Georgia, serif;
+            font-size: 1.05rem !important;
+            line-height: 1.9;
+            max-width: 550px;
+            margin-bottom: 45px !important;
+        }
+
+        /* Signature */
+        .final-signature {
+            color: #F3E5CD;
+            font-family: Georgia, serif;
+            font-size: 2rem;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .final-signature span {
+            color: #DDB66F;
+        }
+
+        /* Footer */
+        .final-footer {
+            color: #9B876B !important;
+            font-family: Arial, sans-serif;
+            font-size: 0.65rem !important;
+            letter-spacing: 4px;
+            margin-top: 22px !important;
+        }
+
+        /* Heart animation */
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .final-section {
+                min-height: 580px;
+                padding: 75px 22px;
+            }
+
+            .final-kicker {
+                font-size: 0.58rem !important;
+                letter-spacing: 3px;
+            }
+
+            .final-section h2 {
+                font-size: 2.3rem;
+            }
+
+            .final-section h3 {
+                font-size: 1.35rem;
+            }
+
+            .final-message {
+                font-size: 0.95rem !important;
+            }
+
+            .final-signature {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .final-heart {
+                animation: none;
+            }
+        }
+
     </style>
 </head>
 <body>
 
     <section class="hero">
-        <h1> 💛  💛 Sanyam & Nitika 💛  💛 </h1>
-        <p>Scroll down to relive our memories together</p>
+        <div class="hero-content">
+
+            <div class="hero-kicker">
+                <span></span>
+                A STORY WORTH REMEMBERING
+                <span></span>
+            </div>
+
+            <h1>
+                Sanyam <span class="ampersand">&</span> Nitika
+            </h1>
+
+            <div class="hero-divider">
+                <span></span>
+                <span class="heart">♥</span>
+                <span></span>
+            </div>
+
+            <p class="hero-subtitle">
+                Some moments become memories.
+                Some memories become forever.
+            </p>
+
+        </div>
+
+        <div class="scroll-cue">
+                <span>SCROLL TO EXPLORE</span>
+                <div class="scroll-arrow">↓</div>
+            </div>
+            
     </section>
 
     <section class="text-section">
-        <h2>The Day it all started and will remain forever</h2>
-        <p>A few of our favourite moments together.</p>
+        <h2>The Beginning</h2>
+        <p>The Day it all started and will remain forever</p>
     </section>
 
     <section class="collage">
         <!-- Images -->
-        <div class="collage-item"><img src="images/2.jpg" alt="Photo 1"></div>
-        <div class="collage-item"><img src="images/3.jpg" alt="Photo 2"></div>
-        <div class="collage-item"><img src="images/4.jpg" alt="Photo 3"></div>
-        <div class="collage-item"><img src="images/5.jpg" alt="Photo 4"></div>
-        <div class="collage-item"><img src="images/6.jpg" alt="Photo 5"></div>
-        <div class="collage-item"><img src="images/7.jpg" alt="Photo 6"></div>
-        <div class="collage-item"><img src="images/1.jpg" alt="Photo 7"></div>
-        <div class="collage-item"><img src="images/3.jpg" alt="Photo 8"></div>
-        <div class="collage-item"><img src="images/5.jpg" alt="Photo 9"></div>
-        <div class="collage-item"><img src="images/7.jpg" alt="Photo 10"></div>
-        <div class="collage-item"><img src="images/2.jpg" alt="Photo 11"></div>
-        <div class="collage-item"><img src="images/3.jpg" alt="Photo 12"></div>
-        <div class="collage-item"><img src="images/5.jpg" alt="Photo 13"></div>
-        <div class="collage-item"><img src="images/7.jpg" alt="Photo 14"></div>
-        <div class="collage-item"><img src="images/6.jpg" alt="Photo 15"></div>
-        <div class="collage-item"><img src="images/5.jpg" alt="Photo 16"></div>
-        <div class="collage-item"><img src="images/7.jpg" alt="Photo 17"></div>
+        <div class="collage-item"><img src="images/2.jpg" alt="Photo 1" loading="lazy"></div>
+        <div class="collage-item"><img src="images/3.jpg" alt="Photo 2" loading="lazy"></div>
+        <div class="collage-item"><img src="images/4.jpg" alt="Photo 3" loading="lazy"></div>
+        <div class="collage-item"><img src="images/5.jpg" alt="Photo 4" loading="lazy"></div>
+        <div class="collage-item"><img src="images/6.jpg" alt="Photo 5" loading="lazy"></div>
+        <div class="collage-item"><img src="images/7.jpg" alt="Photo 6" loading="lazy"></div>
+        <div class="collage-item"><img src="images/1.jpg" alt="Photo 7" loading="lazy"></div>
+        <div class="collage-item"><img src="images/3.jpg" alt="Photo 8" loading="lazy"></div>
+        <div class="collage-item"><img src="images/5.jpg" alt="Photo 9" loading="lazy"></div>
+        <div class="collage-item"><img src="images/7.jpg" alt="Photo 10" loading="lazy"></div>
+        <div class="collage-item"><img src="images/2.jpg" alt="Photo 11" loading="lazy"></div>
+        <div class="collage-item"><img src="images/3.jpg" alt="Photo 12" loading="lazy"></div>
+        <div class="collage-item"><img src="images/5.jpg" alt="Photo 13" loading="lazy"></div>
+        <div class="collage-item"><img src="images/7.jpg" alt="Photo 14" loading="lazy"></div>
+        <div class="collage-item"><img src="images/6.jpg" alt="Photo 15" loading="lazy"></div>
+        <div class="collage-item"><img src="images/5.jpg" alt="Photo 16" loading="lazy"></div>
+        <div class="collage-item"><img src="images/7.jpg" alt="Photo 17" loading="lazy"></div>
     </section>
 
-    <section class="text-section">
-        <h2>Here's to Us, Nitika</h2>
-        <p>Can't wait to make many more memories together.</p>
+    
+    <section class="text-section final-section">
+
+        <div class="final-content">
+
+            <p class="final-kicker">AND THE STORY CONTINUES...</p>
+
+            <div class="final-heart">♥</div>
+
+            <h2>
+                Some stories are<br>
+                meant to last <span>forever.</span>
+            </h2>
+
+            <div class="final-divider"></div>
+
+            <h3>Here's to us, Nitika.</h3>
+
+            <p class="final-message">
+                To the little moments, the endless smiles,
+                the silly memories, and all the beautiful
+                moments still waiting to happen.
+            </p>
+
+            <div class="final-signature">
+                Sanyam <span>&</span> Nitika
+            </div>
+
+            <p class="final-footer">MADE WITH LOVE ♥</p>
+
+        </div>
+
     </section>
+
 
     <script>
         // Setup the Intersection Observer
