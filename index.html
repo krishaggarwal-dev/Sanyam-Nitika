@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Collage | Sanyam & Nitika</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body { 
+            background: #0a0a0a; 
+            color: #fff; 
+            font-family: 'Georgia', serif; 
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+            position: relative; 
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute; 
+            background: url('images/1.jpg') center/cover no-repeat; 
+            opacity: 0.3;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero h1, .hero p { 
+            position: relative; 
+            z-index: 1; 
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            letter-spacing: -1px;
+            transform: translateY(40px);
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.3s;
+        }
+
+        .hero p {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            opacity: 0;
+            color: #aaa;
+            animation: fadeUp 1s ease forwards 0.8s;
+        }
+
+        /* Collage Grid */
+        .collage {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            columns: 3;
+            column-gap: 1.5rem;
+        }
+
+        .collage-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem; 
+            border-radius: 12px;
+            overflow: hidden;
+            transform: translateY(50px) scale(0.9);
+            opacity: 0;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            background: #1a1a1a;
+        }
+
+        .collage-item.visible { 
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .collage-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .collage-item:hover img { 
+            transform: scale(1.08); 
+        }
+
+        /* Text Sections */
+        .text-section {
+            text-align: center;
+            padding: 6rem 2rem;
+            opacity: 0; 
+            transform: translateY(40px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .text-section.visible { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+
+        .text-section h2 {
+            font-size: clamp(1.8rem, 5vw, 3.5rem); 
+            margin-bottom: 1rem; 
+        }
+
+        .text-section p { 
+            color: #888; 
+            font-size: 1.1rem; 
+            max-width: 600px; 
+            margin: 0 auto; 
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .collage { columns: 2; }
+        }
+
+        @media (max-width: 500px) {
+            .collage { columns: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1> 💛  💛 Sanyam & Nitika 💛  💛 </h1>
+        <p>Scroll down to relive our memories together</p>
+    </section>
+
+    <section class="text-section">
+        <h2>The Day it all started and will remain forever</h2>
+        <p>A few of our favourite moments together.</p>
+    </section>
+
+    <section class="collage">
+        <!-- Images -->
+        <div class="collage-item"><img src="images/2.jpg" alt="Photo 1"></div>
+        <div class="collage-item"><img src="images/3.jpg" alt="Photo 2"></div>
+        <div class="collage-item"><img src="images/4.jpg" alt="Photo 3"></div>
+        <div class="collage-item"><img src="images/5.jpg" alt="Photo 4"></div>
+        <div class="collage-item"><img src="images/6.jpg" alt="Photo 5"></div>
+        <div class="collage-item"><img src="images/7.jpg" alt="Photo 6"></div>
+        <div class="collage-item"><img src="images/1.jpg" alt="Photo 7"></div>
+        <div class="collage-item"><img src="images/3.jpg" alt="Photo 8"></div>
+        <div class="collage-item"><img src="images/5.jpg" alt="Photo 9"></div>
+        <div class="collage-item"><img src="images/7.jpg" alt="Photo 10"></div>
+        <div class="collage-item"><img src="images/2.jpg" alt="Photo 11"></div>
+        <div class="collage-item"><img src="images/3.jpg" alt="Photo 12"></div>
+        <div class="collage-item"><img src="images/5.jpg" alt="Photo 13"></div>
+        <div class="collage-item"><img src="images/7.jpg" alt="Photo 14"></div>
+        <div class="collage-item"><img src="images/6.jpg" alt="Photo 15"></div>
+        <div class="collage-item"><img src="images/5.jpg" alt="Photo 16"></div>
+        <div class="collage-item"><img src="images/7.jpg" alt="Photo 17"></div>
+    </section>
+
+    <section class="text-section">
+        <h2>Here's to Us, Nitika</h2>
+        <p>Can't wait to make many more memories together.</p>
+    </section>
+
+    <script>
+        // Setup the Intersection Observer
+        const options = {
+            threshold: 0.1
+        };
+
+        const callback = (entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Stop observing once it's visible to boost performance
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(callback, options);
+
+        // Target all items to animate
+        document.querySelectorAll('.collage-item, .text-section').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
